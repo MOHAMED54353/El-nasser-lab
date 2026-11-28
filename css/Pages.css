@@ -1,0 +1,225 @@
+/* ========== رأس الصفحة ========== */
+
+.page-hero {
+    padding: 56px 0;
+    text-align: center;
+    background: linear-gradient(135deg, #eaf5fc, #e8f8f6);
+}
+
+.page-hero h1 {
+    margin: 8px 0 12px;
+    color: #12304a;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.page-hero p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: #52687a;
+}
+
+.page-section {
+    padding: 48px 0 72px;
+}
+
+/* ========== البحث والفلاتر ========== */
+
+.catalog-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border: 1px solid #e2eaf0;
+    border-radius: 12px;
+    background: #fff;
+    color: #52687a;
+}
+
+.catalog-search:focus-within {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.15);
+}
+
+.catalog-search svg {
+    flex-shrink: 0;
+}
+
+.catalog-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    color: #12304a;
+}
+
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid #e2eaf0;
+    border-radius: 999px;
+    background: #fff;
+    color: #12304a;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: #1769aa;
+}
+
+.filter-btn[aria-pressed="true"] {
+    border-color: #1769aa;
+    background: #1769aa;
+    color: #fff;
+}
+
+/* ========== النتائج ========== */
+
+.catalog-count {
+    margin: 20px 0 16px;
+    color: #52687a;
+    font-size: 0.9rem;
+}
+
+.catalog-empty {
+    padding: 40px 20px;
+    border: 1px dashed #c9d8e3;
+    border-radius: 12px;
+    text-align: center;
+    color: #52687a;
+}
+
+.catalog-empty[hidden] {
+    display: none;
+}
+
+.catalog-empty a {
+    color: #1769aa;
+    font-weight: 700;
+}
+
+/* ========== صفحة الفروع ========== */
+
+.branch-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px;
+    border: 1px solid #e2eaf0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(18, 48, 74, 0.07);
+}
+
+.branch-card h2 {
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2eaf0;
+    color: #12304a;
+    font-size: 1.6rem;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.info-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.info-list__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #eaf5fc;
+    color: #1769aa;
+}
+
+.info-list li>div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.info-list strong {
+    color: #12304a;
+}
+
+.info-list div>span,
+.info-list a {
+    color: #52687a;
+    text-decoration: none;
+}
+
+.info-list a:hover {
+    color: #1769aa;
+}
+
+.branch-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.branch-card__actions .btn {
+    display: inline-flex;
+    flex: 1 1 180px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.btn.btn--wa {
+    border: 1px solid #1fa855;
+    background: #1fa855;
+    color: #fff;
+}
+
+.btn.btn--wa:hover {
+    border-color: #178a45;
+    background: #178a45;
+}
+
+.page-cta {
+    margin-top: 32px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .branch-card {
+        padding: 22px 18px;
+    }
+
+    .branch-card__actions .btn {
+        flex-basis: 100%;
+    }
+}
