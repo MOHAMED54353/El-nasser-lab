@@ -18,8 +18,6 @@ const testsSelected = document.getElementById("tests-selected");
 const testsChips = document.getElementById("tests-chips");
 const testsCount = document.getElementById("tests-count");
 
-// ================== أدوات صغيرة ==================
-
 function toISO(d) {
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
