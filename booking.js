@@ -1,5 +1,4 @@
-
-const WHATSAPP_NUMBER = "201044321689";
+const WHATSAPP_NUMBER = "201028129862";
 
 const DAYS_TO_SHOW = 5; // عدد الأيام اللي تظهر في القايمة
 const OFF_DAY = 5; // يوم الإجازة (0 = الأحد ... 5 = الجمعة)
