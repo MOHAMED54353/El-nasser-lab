@@ -328,7 +328,6 @@ form.addEventListener("submit", (e) => {
   statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
-// شيل رسالة الخطأ أول ما العميل يبدأ يصلّح
 form.addEventListener("input", (e) => {
   const n = e.target.name;
   if (n === "other-tests") showError("tests", "");
