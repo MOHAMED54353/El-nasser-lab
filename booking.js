@@ -1,9 +1,9 @@
 const WHATSAPP_NUMBER = "201028129862";
 
-const DAYS_TO_SHOW = 5; // عدد الأيام اللي تظهر في القايمة
+const DAYS_TO_SHOW = 6; // عدد الأيام اللي تظهر في القايمة
 const OFF_DAY = 5; // يوم الإجازة (0 = الأحد ... 5 = الجمعة)
-const FIRST_HOUR = 11; // أول ساعة (11 صباحًا)
-const LAST_HOUR = 20; // آخر ساعة حجز (8 مساءً)
+const FIRST_HOUR = 9; // أول ساعة حجز (9 صباحًا)
+const LAST_HOUR = 23; // آخر ساعة حجز (10 مساءً) والمعمل بيقفل 11
 
 const form = document.getElementById("booking-form");
 const addressField = document.getElementById("address-field");
