@@ -50,7 +50,6 @@ a {
     padding-inline: var(--padding-x);
 }
 
-/* ========== الشريط العلوي ========== */
 .topbar {
     background: var(--color-navy);
     color: #d6e4ef;
@@ -115,7 +114,6 @@ a {
     gap: 0.75rem;
 }
 
-/* ========== اللوجو ========== */
 .logo {
     display: inline-flex;
     align-items: center;
@@ -125,6 +123,19 @@ a {
 
 .logo svg {
     flex-shrink: 0;
+}
+
+/* لوجو النافبار: بنتحكم في الارتفاع بس والعرض بيتظبط لوحده */
+.logo__img {
+    display: block;
+    width: auto;
+    height: 40px;
+}
+
+@media (min-width: 480px) {
+    .logo__img {
+        height: 50px;
+    }
 }
 
 .logo__text {
