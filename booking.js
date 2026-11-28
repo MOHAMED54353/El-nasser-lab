@@ -1,14 +1,10 @@
-// ================== إعدادات (غيّر من هنا) ==================
 
-// رقم واتساب المعمل بالصيغة الدولية (من غير + ومن غير صفر في الأول)
 const WHATSAPP_NUMBER = "201044321689";
 
 const DAYS_TO_SHOW = 5; // عدد الأيام اللي تظهر في القايمة
 const OFF_DAY = 5; // يوم الإجازة (0 = الأحد ... 5 = الجمعة)
 const FIRST_HOUR = 11; // أول ساعة (11 صباحًا)
 const LAST_HOUR = 20; // آخر ساعة حجز (8 مساءً)
-
-// ================== العناصر ==================
 
 const form = document.getElementById("booking-form");
 const addressField = document.getElementById("address-field");
@@ -31,7 +27,6 @@ function toISO(d) {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-// تبسيط النص العربي عشان البحث يلاقي (أ/ا، ة/ه، ى/ي، التشكيل)
 function normalize(text) {
   return text
     .toLowerCase()
