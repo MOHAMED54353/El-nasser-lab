@@ -130,7 +130,31 @@
                     <fieldset class="form-block">
                         <legend>التحاليل المطلوبة</legend>
 
-                        <div class="tests-picker">
+                        <!-- روشتة الدكتور -->
+                        <div class="radios">
+                            <label class="radio">
+                                <input type="radio" name="has-rx" value="yes" />
+                                <span class="radio__box">
+                                    <strong>معايا روشتة</strong>
+                                    <small>هبعت صورتها على الواتساب</small>
+                                </span>
+                            </label>
+
+                            <label class="radio">
+                                <input type="radio" name="has-rx" value="no" checked />
+                                <span class="radio__box">
+                                    <strong>مش معايا روشتة</strong>
+                                    <small>هختار التحاليل بنفسي</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <p class="form-status" id="rx-note" role="status" hidden>
+                            بعد ما تتنقل على الواتساب ابعت رسالة الحجز، وبعدها <strong>ارفع صورة الروشتة</strong> في
+                            نفس الشات.
+                        </p>
+
+                        <div class="tests-picker field--spaced">
 
                             <div class="tests-search">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -287,9 +311,9 @@
                     <div class="footer__column footer__contact">
                         <h3>تواصل معانا</h3>
 
-                        <p>رقم الهاتف: <span dir="ltr">01044321689</span></p>
-                        <p>العنوان: الزقازيق، شارع الجيش، بجوار مستشفى الزقازيق العام</p>
-                        <p>مواعيد العمل: 11 صباحًا - 9 مساءً</p>
+                        <p>رقم الهاتف: <span dir="ltr">01028129862</span></p>
+                        <p>العنوان: مركز الزقازيق – شيبة، أمام مسجد أبو سمرة</p>
+                        <p>مواعيد العمل: 9 صباحًا - 11 مساءً</p>
                     </div>
 
                 </div>

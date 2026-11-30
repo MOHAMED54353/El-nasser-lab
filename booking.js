@@ -1,9 +1,9 @@
 const WHATSAPP_NUMBER = "201028129862";
 
-const DAYS_TO_SHOW = 6; // عدد الأيام اللي تظهر في القايمة
-const OFF_DAY = 5; // يوم الإجازة (0 = الأحد ... 5 = الجمعة)
-const FIRST_HOUR = 9; // أول ساعة حجز (9 صباحًا)
-const LAST_HOUR = 23; // آخر ساعة حجز (10 مساءً) والمعمل بيقفل 11
+const DAYS_TO_SHOW = 6;
+const OFF_DAY = 5;
+const FIRST_HOUR = 9;
+const LAST_HOUR = 23;
 
 const form = document.getElementById("booking-form");
 const addressField = document.getElementById("address-field");
@@ -44,8 +44,6 @@ function showError(name, message) {
     else input.removeAttribute("aria-invalid");
   }
 }
-
-// ================== التحاليل ==================
 
 function renderTests() {
   const groups = [...new Set(TESTS.map((t) => t.group))];
@@ -133,7 +131,6 @@ testsChips.addEventListener("click", (e) => {
   updateSelected();
 });
 
-// اختيار تحليل جاهز من الرابط: booking.html?test=cbc
 const preselected = new URLSearchParams(location.search).get("test");
 if (preselected) {
   const box = testsList.querySelector(`input[value="${preselected}"]`);
@@ -141,7 +138,21 @@ if (preselected) {
   updateSelected();
 }
 
-// ================== نوع الخدمة / العنوان ==================
+const rxNote = document.getElementById("rx-note");
+
+function hasRx() {
+  return form.elements["has-rx"].value === "yes";
+}
+
+function toggleRx() {
+  rxNote.hidden = !hasRx();
+  showError("tests", "");
+}
+
+form
+  .querySelectorAll('input[name="has-rx"]')
+  .forEach((r) => r.addEventListener("change", toggleRx));
+toggleRx();
 
 function getService() {
   return form.querySelector('input[name="service"]:checked').value;
@@ -158,13 +169,10 @@ form
   .querySelectorAll('input[name="service"]')
   .forEach((r) => r.addEventListener("change", toggleAddress));
 
-// booking.html?service=home بيختار السحب من البيت تلقائي
 if (new URLSearchParams(location.search).get("service") === "home") {
   form.querySelector('input[name="service"][value="home"]').checked = true;
 }
 toggleAddress();
-
-// ================== الأيام والساعات ==================
 
 const dayFormatter = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
   weekday: "long",
@@ -176,7 +184,6 @@ function buildDays() {
   const now = new Date();
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-  // لو اليوم خلص (بعد آخر ساعة) نبدأ من بكرة
   if (now.getHours() >= LAST_HOUR) d.setDate(d.getDate() + 1);
 
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -207,7 +214,6 @@ function buildTimes() {
 
   for (let h = FIRST_HOUR; h <= LAST_HOUR; h++) {
     const opt = new Option(hourLabel(h), hourLabel(h));
-    // لو النهاردة: الساعات اللي عدّت متتاحش
     if (isToday && h <= now.getHours()) opt.disabled = true;
     timeSelect.add(opt);
   }
@@ -221,8 +227,6 @@ function buildTimes() {
 buildDays().forEach((d) => dateSelect.add(new Option(d.label, d.value)));
 buildTimes();
 dateSelect.addEventListener("change", buildTimes);
-
-// ================== التحقق ==================
 
 function validate() {
   let firstInvalid = null;
@@ -239,13 +243,12 @@ function validate() {
     fail("name", "اكتب اسمك بالكامل");
   }
 
-  // أرقام مصرية: 010 / 011 / 012 / 015 + 8 أرقام
   if (!/^01[0125]\d{8}$/.test(form.elements.phone.value.trim())) {
     fail("phone", "اكتب رقم موبايل مصري صحيح (11 رقم)");
   }
 
   const hasOther = form.elements["other-tests"].value.trim() !== "";
-  if (getSelectedTests().length === 0 && !hasOther) {
+  if (!hasRx() && getSelectedTests().length === 0 && !hasOther) {
     fail(
       "tests",
       "اختار تحليل واحد على الأقل أو اكتبه في الخانة اللي تحت",
@@ -263,8 +266,6 @@ function validate() {
   if (firstInvalid) firstInvalid.focus();
   return !firstInvalid;
 }
-
-// ================== رسالة الواتساب ==================
 
 function buildMessage() {
   const tests = getSelectedTests().map(
@@ -284,8 +285,9 @@ function buildMessage() {
     `*الاسم:* ${form.elements.name.value.trim()}`,
     `*الموبايل:* ${form.elements.phone.value.trim()}`,
     "",
+    `*الروشتة:* ${hasRx() ? "معايا، هبعت صورتها في الشات" : "مش معايا"}`,
     "*التحاليل المطلوبة:*",
-    ...tests,
+    ...(tests.length ? tests : ["• حسب الروشتة"]),
     "",
     `*الخدمة:* ${isHome ? "سحب عينة من المنزل" : "زيارة الفرع"}`,
   ];
@@ -299,8 +301,6 @@ function buildMessage() {
   return lines.join("\n");
 }
 
-// ================== الإرسال ==================
-
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   statusBox.hidden = true;
@@ -309,13 +309,20 @@ form.addEventListener("submit", (e) => {
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
 
-  // لو المتصفح منع النافذة الجديدة نفتح في نفس التبويب
-  const win = window.open(url, "_blank", "noopener");
-  if (!win) window.location.href = url;
+  const win = window.open(url, "_blank");
+  if (win) win.opener = null;
+  else window.location.href = url;
 
   statusBox.innerHTML =
     `اتفتح الواتساب برسالة جاهزة، دوس <strong>إرسال</strong> هناك عشان الطلب يوصل للمعمل.<br />` +
     `لو ماتفتحش، <a href="${url}" target="_blank" rel="noopener">دوس هنا</a>.`;
+  if (hasRx()) {
+    statusBox.insertAdjacentHTML(
+      "beforeend",
+      "<br /><strong>ماتنساش:</strong> ابعت صورة الروشتة في نفس الشات.",
+    );
+  }
+
   statusBox.hidden = false;
   statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });

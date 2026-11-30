@@ -350,6 +350,68 @@
     text-decoration: underline;
 }
 
+/* ---- الروشتة ---- */
+.rx {
+    margin-top: 16px;
+}
+
+.field input[type="file"] {
+    padding: 8px;
+    border-style: dashed;
+    cursor: pointer;
+}
+
+.field input[type="file"]::file-selector-button {
+    margin-inline-end: 12px;
+    padding: 6px 14px;
+    color: var(--color-primary);
+    background: var(--color-blue-light);
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rx__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 12px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.rx__preview img {
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 8px;
+}
+
+.rx__remove {
+    padding: 4px 10px;
+    color: #c93338;
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rx__share {
+    width: 100%;
+    margin-top: 12px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.rx~.tests-picker {
+    margin-top: 16px;
+}
+
 [hidden] {
     display: none !important;
 }

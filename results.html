@@ -123,7 +123,7 @@
 
                 <form id="results-form" class="booking-form" novalidate>
                     <fieldset class="form-block">
-                        <legend>بيانات الاستعلام</legend>
+                        <legend>بياناتك</legend>
 
                         <div class="form-grid">
                             <div class="field">
@@ -139,15 +139,47 @@
                                     autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="11" />
                                 <span class="field__error" data-error-for="phone"></span>
                             </div>
+                        </div>
+                    </fieldset>
 
-                            <div class="field">
-                                <label for="receipt">رقم الإيصال (اختياري)</label>
-                                <input type="text" id="receipt" name="receipt" placeholder="لو معاك الإيصال" />
+                    <fieldset class="form-block">
+                        <legend>بيانات التحليل</legend>
+
+                        <div class="radios">
+                            <label class="radio">
+                                <input type="radio" name="has-receipt" value="yes" checked />
+                                <span class="radio__box">
+                                    <strong>معايا الإيصال</strong>
+                                    <small>هكتب رقم الإيصال</small>
+                                </span>
+                            </label>
+
+                            <label class="radio">
+                                <input type="radio" name="has-receipt" value="no" />
+                                <span class="radio__box">
+                                    <strong>لم أستلم الإيصال</strong>
+                                    <small>هحدد تاريخ التحليل</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <p class="field__note" id="no-receipt-note" hidden>
+                            مفيش مشكلة، المعمل هيدوّر على نتيجتك ببياناتك وتاريخ التحليل، وممكن يطلب منك إثبات شخصية.
+                        </p>
+
+                        <div class="form-grid field--spaced">
+                            <div class="field" id="receipt-field">
+                                <label for="receipt">رقم الإيصال</label>
+                                <input type="text" id="receipt" name="receipt" autocomplete="off"
+                                    placeholder="الرقم المكتوب على الإيصال" />
+                                <span class="field__error" data-error-for="receipt"></span>
                             </div>
 
                             <div class="field">
-                                <label for="testdate">تاريخ التحليل (اختياري)</label>
-                                <input type="text" id="testdate" name="testdate" placeholder="مثال: 15 نوفمبر" />
+                                <label for="testdate">تاريخ التحليل
+                                    <span id="testdate-optional">(اختياري)</span></label>
+                                <input type="date" id="testdate" name="testdate" />
+                                <span class="field__error" data-error-for="testdate"></span>
                             </div>
                         </div>
                     </fieldset>
@@ -213,9 +245,9 @@
                     <div class="footer__column footer__contact">
                         <h3>تواصل معانا</h3>
 
-                        <p>رقم الهاتف: <span dir="ltr">01044321689</span></p>
-                        <p>العنوان: الزقازيق، شارع الجيش، بجوار مستشفى الزقازيق العام</p>
-                        <p>مواعيد العمل: 11 صباحًا - 9 مساءً</p>
+                        <p>رقم الهاتف: <span dir="ltr">01028129862</span></p>
+                        <p>العنوان: مركز الزقازيق – شيبة، أمام مسجد أبو سمرة</p>
+                        <p>مواعيد العمل: 9 صباحًا - 11 مساءً</p>
                     </div>
 
                 </div>
@@ -235,7 +267,7 @@
     </main>
 
     <script src="script.js"></script>
-    <script src="results.js"></script>
+    <script src="result.js"></script>
 </body>
 
 </html>
